@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { ApiError } from "@/lib/api/client";
@@ -18,6 +18,19 @@ const RELATIONSHIP_OPTIONS = [
   "Amigo(a)",
 ];
 
+const FOOD_OPTIONS = [
+  "Frutos do Mar",
+  "Batata Frita",
+  "Chocolate",
+  "Massas",
+  "Carnes",
+  "Japonês",
+  "Hambúrguer",
+  "Queijos",
+  "Petiscos",
+  "Doces & Sobremesas",
+];
+
 const DIETARY_OPTIONS = [
   "Sem Glúten",
   "Sem Lactose",
@@ -27,18 +40,26 @@ const DIETARY_OPTIONS = [
 ];
 
 const DRINK_OPTIONS = [
-  "Pinot Noir",
-  "Whisky Single Malt",
-  "Espumante Brut",
-  "Drinks Autorais",
+  "Vinho",
+  "Whisky",
+  "Cerveja",
+  "Espumante",
+  "Drinks",
   "Sem Álcool",
 ];
 
 const AMBIENCE_OPTIONS = [
-  "Luz de Velas",
-  "Jardim Secreto",
-  "Vista para o Lago",
+  "Calmo",
+  "Romântico",
+  "Animado",
+  "Dança",
+  "Descontraído",
+  "Ao Ar Livre",
 ];
+
+const MAX_FOOD_TAGS = 20;
+const MAX_TAG_LENGTH = 60;
+const MAX_TASTE_NOTES_LENGTH = 1000;
 
 export interface CompanionModalProps {
   companion: CompanionProfile | null;
@@ -53,6 +74,25 @@ function toggleListValue(list: string[], value: string): string[] {
   }
 
   return [...list, value];
+}
+
+function addCustomTag(list: string[], rawValue: string): string[] {
+  const cleaned = rawValue.trim().replace(/\s+/g, " ").slice(0, MAX_TAG_LENGTH);
+
+  if (!cleaned || list.length >= MAX_FOOD_TAGS) {
+    return list;
+  }
+
+  const normalizedTarget = cleaned.toLocaleLowerCase("pt-BR");
+  const alreadyExists = list.some(
+    (item) => item.toLocaleLowerCase("pt-BR") === normalizedTarget,
+  );
+
+  if (alreadyExists) {
+    return list;
+  }
+
+  return [...list, cleaned];
 }
 
 /**
@@ -74,6 +114,11 @@ export function CompanionModal({
   const [anniversaryDate, setAnniversaryDate] = useState(
     companion?.anniversary_date ?? "",
   );
+  const [foodPreferences, setFoodPreferences] = useState<string[]>(
+    companion?.food_preferences ?? [],
+  );
+  const [customFoodInput, setCustomFoodInput] = useState("");
+  const [tasteNotes, setTasteNotes] = useState(companion?.taste_notes ?? "");
   const [dietaryRestrictions, setDietaryRestrictions] = useState<string[]>(
     companion?.dietary_restrictions ?? [],
   );
@@ -83,10 +128,48 @@ export function CompanionModal({
   const [ambiencePreferences, setAmbiencePreferences] = useState<string[]>(
     companion?.ambience_preferences ?? [],
   );
+
+  const availableFoodOptions = Array.from(
+    new Set([
+      ...FOOD_OPTIONS,
+      ...(companion?.food_preferences ?? []),
+      ...foodPreferences,
+    ]),
+  );
+  const availableDrinkOptions = Array.from(
+    new Set([...DRINK_OPTIONS, ...(companion?.drink_preferences ?? [])]),
+  );
+  const availableAmbienceOptions = Array.from(
+    new Set([...AMBIENCE_OPTIONS, ...(companion?.ambience_preferences ?? [])]),
+  );
+
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const commitCustomFoodInput = () => {
+    const parts = customFoodInput
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+
+    if (parts.length === 0) {
+      return;
+    }
+
+    setFoodPreferences((current) =>
+      parts.reduce((acc, part) => addCustomTag(acc, part), current),
+    );
+    setCustomFoodInput("");
+  };
+
+  const handleCustomFoodKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter" || event.key === ",") {
+      event.preventDefault();
+      commitCustomFoodInput();
+    }
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -99,11 +182,24 @@ export function CompanionModal({
       return;
     }
 
+    const pendingFoodParts = customFoodInput
+      .split(",")
+      .map((part) => part.trim())
+      .filter(Boolean);
+    const mergedFoodPreferences = pendingFoodParts.reduce(
+      (acc, part) => addCustomTag(acc, part),
+      foodPreferences,
+    );
+
+    const trimmedNotes = tasteNotes.trim();
+
     const payload: CompanionPayload = {
       name: trimmedName,
       relationship_label: relationshipLabel.trim() || null,
       birth_date: birthDate || null,
       anniversary_date: anniversaryDate || null,
+      food_preferences: mergedFoodPreferences,
+      taste_notes: trimmedNotes || null,
       dietary_restrictions: dietaryRestrictions,
       drink_preferences: drinkPreferences,
       ambience_preferences: ambiencePreferences,
@@ -162,8 +258,8 @@ export function CompanionModal({
       aria-labelledby="companion-modal-title"
       className="fixed inset-0 z-50 flex items-end justify-center bg-on-surface/50 p-0 backdrop-blur-sm sm:items-center sm:p-4"
     >
-      <div className="max-h-[90dvh] w-full overflow-y-auto rounded-t-[1rem] border border-border-delicate bg-surface-card p-6 shadow-level-3 sm:max-w-lg sm:rounded-[1rem]">
-        <div className="flex items-start justify-between gap-4 pb-4">
+      <div className="flex max-h-[90dvh] w-full flex-col overflow-hidden rounded-t-[1rem] border border-border-delicate bg-surface-card shadow-level-3 sm:max-w-xl sm:rounded-[1rem]">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-border-delicate/70 px-6 pt-5 pb-4">
           <div>
             <h2
               id="companion-modal-title"
@@ -172,7 +268,8 @@ export function CompanionModal({
               {isEditing ? "Editar Acompanhante" : "Novo Acompanhante"}
             </h2>
             <p className="mt-1 font-sans text-[13px] leading-5 text-on-surface-variant">
-              Sincronize restrições alimentares, taças favoritas e clima ideal.
+              Conte o que a pessoa ama comer, beber e curtir para receber
+              sugestões sob medida.
             </p>
           </div>
 
@@ -188,165 +285,253 @@ export function CompanionModal({
 
         <form
           onSubmit={(event) => void handleSubmit(event)}
-          className="flex flex-col gap-5"
+          className="flex min-h-0 flex-1 flex-col"
         >
-          {errorMessage ? (
-            <div
-              role="alert"
-              className="rounded-[0.5rem] border border-error/30 bg-wine-soft-tint px-3.5 py-2.5 font-sans text-[13px] text-error"
-            >
-              {errorMessage}
+          <div className="flex flex-1 flex-col gap-5 overflow-y-auto px-6 py-5">
+            {errorMessage ? (
+              <div
+                role="alert"
+                className="rounded-[0.5rem] border border-error/30 bg-wine-soft-tint px-3.5 py-2.5 font-sans text-[13px] text-error"
+              >
+                {errorMessage}
+              </div>
+            ) : null}
+
+            <div className="flex flex-col gap-1.5">
+              <label
+                htmlFor="companion-name"
+                className="font-sans text-[13px] font-semibold text-primary"
+              >
+                Nome completo
+              </label>
+              <input
+                id="companion-name"
+                type="text"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Ex: Bianca Matos"
+                required
+                className="h-12 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3.5 font-sans text-[15px] text-on-surface placeholder:text-outline focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
+              />
             </div>
-          ) : null}
 
-          <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="companion-name"
-              className="font-sans text-[13px] font-semibold text-primary"
-            >
-              Nome completo
-            </label>
-            <input
-              id="companion-name"
-              type="text"
-              value={name}
-              onChange={(event) => setName(event.target.value)}
-              placeholder="Ex: Mariana Dias"
-              required
-              className="h-12 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3.5 font-sans text-[15px] text-on-surface placeholder:text-outline focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
-            />
-          </div>
+            <div className="flex flex-col gap-2">
+              <span className="font-sans text-[13px] font-semibold text-primary">
+                Vínculo
+              </span>
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {RELATIONSHIP_OPTIONS.map((label) => {
+                  const isActive = relationshipLabel === label;
 
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-[13px] font-semibold text-primary">
-              Vínculo
-            </span>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {RELATIONSHIP_OPTIONS.map((label) => {
-                const isActive = relationshipLabel === label;
+                  return (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setRelationshipLabel(label)}
+                      className={`rounded-[0.5rem] border px-2.5 py-2 font-sans text-[12px] font-semibold transition-colors cursor-pointer ${
+                        isActive
+                          ? "border-primary-container bg-wine-soft-tint text-primary-container"
+                          : "border-border-delicate bg-canvas-cream text-on-surface-variant hover:bg-surface-cream-hover"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-                return (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => setRelationshipLabel(label)}
-                    className={`rounded-[0.5rem] border px-2.5 py-2 font-sans text-[12px] font-semibold transition-colors cursor-pointer ${
-                      isActive
-                        ? "border-primary-container bg-wine-soft-tint text-primary-container"
-                        : "border-border-delicate bg-canvas-cream text-on-surface-variant hover:bg-surface-cream-hover"
-                    }`}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="companion-birth-date"
+                  className="font-sans text-[12px] font-semibold text-on-surface"
+                >
+                  Aniversário (opcional)
+                </label>
+                <input
+                  id="companion-birth-date"
+                  type="date"
+                  value={birthDate}
+                  onChange={(event) => setBirthDate(event.target.value)}
+                  className="h-11 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3 font-sans text-[14px] text-on-surface focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
+                />
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="companion-anniversary-date"
+                  className="font-sans text-[12px] font-semibold text-on-surface"
+                >
+                  Data comemorativa (opcional)
+                </label>
+                <input
+                  id="companion-anniversary-date"
+                  type="date"
+                  value={anniversaryDate}
+                  onChange={(event) => setAnniversaryDate(event.target.value)}
+                  className="h-11 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3 font-sans text-[14px] text-on-surface focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2.5 border-t border-border-delicate/60 pt-4">
+              <div>
+                <span className="font-sans text-[13px] font-semibold text-primary">
+                  O que ama comer
+                </span>
+                <p className="mt-0.5 font-sans text-[12px] text-on-surface-variant">
+                  Selecione favoritos ou adicione pratos e ingredientes
+                  específicos.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2">
+                {availableFoodOptions.map((item) => (
+                  <Chip
+                    key={item}
+                    active={foodPreferences.includes(item)}
+                    showAccentDot
+                    onClick={() =>
+                      setFoodPreferences((current) =>
+                        toggleListValue(current, item),
+                      )
+                    }
+                    className="py-2 px-3.5 text-[12px]"
                   >
-                    {label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+                    {item}
+                  </Chip>
+                ))}
+              </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="flex gap-2">
+                <input
+                  id="companion-custom-food"
+                  type="text"
+                  value={customFoodInput}
+                  onChange={(event) => setCustomFoodInput(event.target.value)}
+                  onKeyDown={handleCustomFoodKeyDown}
+                  maxLength={MAX_TAG_LENGTH}
+                  placeholder="Adicionar outro gosto (ex: Camarão, pizza, petit gâteau)"
+                  aria-label="Adicionar outro gosto alimentar"
+                  disabled={foodPreferences.length >= MAX_FOOD_TAGS}
+                  className="h-10 min-w-0 flex-1 rounded-[0.5rem] border border-border-delicate bg-canvas-cream px-3 font-sans text-[13px] text-on-surface placeholder:text-outline focus:border-primary-container focus:bg-surface-card focus:outline-none focus:ring-3 focus:ring-primary-container/10 disabled:opacity-50"
+                />
+                <button
+                  type="button"
+                  onClick={commitCustomFoodInput}
+                  disabled={
+                    !customFoodInput.trim() ||
+                    foodPreferences.length >= MAX_FOOD_TAGS
+                  }
+                  className="shrink-0 rounded-[0.5rem] border border-secondary-accent bg-surface-card px-3.5 font-sans text-[12px] font-semibold text-secondary transition-colors hover:bg-wine-soft-tint disabled:opacity-40 cursor-pointer"
+                >
+                  + Adicionar
+                </button>
+              </div>
+            </div>
+
             <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="companion-birth-date"
-                className="font-sans text-[12px] font-semibold text-on-surface"
-              >
-                Aniversário (opcional)
-              </label>
-              <input
-                id="companion-birth-date"
-                type="date"
-                value={birthDate}
-                onChange={(event) => setBirthDate(event.target.value)}
-                className="h-11 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3 font-sans text-[14px] text-on-surface focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
+              <div className="flex items-baseline justify-between gap-2">
+                <label
+                  htmlFor="companion-taste-notes"
+                  className="font-sans text-[13px] font-semibold text-primary"
+                >
+                  Conte mais sobre os gostos (opcional)
+                </label>
+                {tasteNotes.length > 0 ? (
+                  <span className="font-sans text-[11px] text-outline">
+                    {tasteNotes.length}/{MAX_TASTE_NOTES_LENGTH}
+                  </span>
+                ) : null}
+              </div>
+              <textarea
+                id="companion-taste-notes"
+                rows={3}
+                value={tasteNotes}
+                onChange={(event) => setTasteNotes(event.target.value)}
+                maxLength={MAX_TASTE_NOTES_LENGTH}
+                placeholder="Ex: Ama batata frita bem crocante, frutos do mar e sobremesas com chocolate. Não curte pimenta muito forte e adora lugares aconchegantes..."
+                className="w-full resize-none rounded-[0.5rem] border border-border-delicate bg-surface-card px-3.5 py-2.5 font-sans text-[14px] leading-5 text-on-surface placeholder:text-outline focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="companion-anniversary-date"
-                className="font-sans text-[12px] font-semibold text-on-surface"
-              >
-                Data comemorativa (opcional)
-              </label>
-              <input
-                id="companion-anniversary-date"
-                type="date"
-                value={anniversaryDate}
-                onChange={(event) => setAnniversaryDate(event.target.value)}
-                className="h-11 rounded-[0.5rem] border border-border-delicate bg-surface-card px-3 font-sans text-[14px] text-on-surface focus:border-primary-container focus:outline-none focus:ring-3 focus:ring-primary-container/10"
-              />
+            <div className="flex flex-col gap-2 border-t border-border-delicate/60 pt-4">
+              <span className="font-sans text-[13px] font-semibold text-primary">
+                Preferências de Bebidas
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {availableDrinkOptions.map((item) => (
+                  <Chip
+                    key={item}
+                    active={drinkPreferences.includes(item)}
+                    showAccentDot
+                    onClick={() =>
+                      setDrinkPreferences((current) =>
+                        toggleListValue(current, item),
+                      )
+                    }
+                    className="py-2 px-3.5 text-[12px]"
+                  >
+                    {item}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="font-sans text-[13px] font-semibold text-primary">
+                Clima & Ambiente
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {availableAmbienceOptions.map((item) => (
+                  <Chip
+                    key={item}
+                    active={ambiencePreferences.includes(item)}
+                    showAccentDot
+                    onClick={() =>
+                      setAmbiencePreferences((current) =>
+                        toggleListValue(current, item),
+                      )
+                    }
+                    className="py-2 px-3.5 text-[12px]"
+                  >
+                    {item}
+                  </Chip>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-2 border-t border-border-delicate/60 pt-4">
+              <div>
+                <span className="font-sans text-[13px] font-semibold text-primary">
+                  Restrições Alimentares
+                </span>
+                <p className="mt-0.5 font-sans text-[12px] text-on-surface-variant">
+                  Marque apenas se houver alergia ou restrição.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {DIETARY_OPTIONS.map((item) => (
+                  <Chip
+                    key={item}
+                    active={dietaryRestrictions.includes(item)}
+                    showAccentDot
+                    onClick={() =>
+                      setDietaryRestrictions((current) =>
+                        toggleListValue(current, item),
+                      )
+                    }
+                    className="py-2 px-3.5 text-[12px]"
+                  >
+                    {item}
+                  </Chip>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-[13px] font-semibold text-primary">
-              Restrições Alimentares
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {DIETARY_OPTIONS.map((item) => (
-                <Chip
-                  key={item}
-                  active={dietaryRestrictions.includes(item)}
-                  showAccentDot
-                  onClick={() =>
-                    setDietaryRestrictions((current) =>
-                      toggleListValue(current, item),
-                    )
-                  }
-                  className="py-2 px-3.5 text-[12px]"
-                >
-                  {item}
-                </Chip>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-[13px] font-semibold text-primary">
-              Preferências de Bebidas
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {DRINK_OPTIONS.map((item) => (
-                <Chip
-                  key={item}
-                  active={drinkPreferences.includes(item)}
-                  showAccentDot
-                  onClick={() =>
-                    setDrinkPreferences((current) =>
-                      toggleListValue(current, item),
-                    )
-                  }
-                  className="py-2 px-3.5 text-[12px]"
-                >
-                  {item}
-                </Chip>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <span className="font-sans text-[13px] font-semibold text-primary">
-              Clima & Ambiente
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {AMBIENCE_OPTIONS.map((item) => (
-                <Chip
-                  key={item}
-                  active={ambiencePreferences.includes(item)}
-                  showAccentDot
-                  onClick={() =>
-                    setAmbiencePreferences((current) =>
-                      toggleListValue(current, item),
-                    )
-                  }
-                  className="py-2 px-3.5 text-[12px]"
-                >
-                  {item}
-                </Chip>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2.5 pt-2">
+          <div className="flex shrink-0 flex-col gap-2.5 border-t border-border-delicate/70 bg-surface-card px-6 py-4">
             <Button
               type="submit"
               variant="primary"
@@ -357,7 +542,7 @@ export function CompanionModal({
                 ? "Salvando perfil..."
                 : isEditing
                   ? "Salvar Alterações"
-                  : "Salvar e Selecionar para Esta Noite"}
+                  : "Salvar e Selecionar"}
             </Button>
 
             {isEditing ? (

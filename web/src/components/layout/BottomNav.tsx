@@ -12,7 +12,7 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   {
-    href: "/",
+    href: "/curador",
     label: "Curador",
     icon: (
       <svg
@@ -106,10 +106,7 @@ export function BottomNav() {
     >
       <div className="flex h-16 items-center justify-around px-2">
         {NAV_ITEMS.map((item) => {
-          const isActive =
-            item.href === "/"
-              ? pathname === "/"
-              : pathname.startsWith(item.href);
+          const isActive = pathname.startsWith(item.href);
 
           const textClass = isActive
             ? "text-primary-container font-semibold"

@@ -47,4 +47,11 @@ return [
         'redirect' => env('APPLE_REDIRECT_URI'),
     ],
 
+    'llm' => [
+        'api_url' => env('LLM_API_URL', 'https://api.openai.com/v1/chat/completions'),
+        'api_key' => env('LLM_API_KEY'),
+        'model' => env('LLM_MODEL', 'gpt-4o-mini'),
+        'timeout_seconds' => (int) env('LLM_TIMEOUT_SECONDS', 15),
+    ],
+
 ];

@@ -26,8 +26,10 @@ class CompanionProfile extends Model
         'birth_date',
         'anniversary_date',
         'dietary_restrictions',
+        'food_preferences',
         'drink_preferences',
         'ambience_preferences',
+        'taste_notes',
     ];
 
     /**
@@ -41,6 +43,7 @@ class CompanionProfile extends Model
             'birth_date' => 'date',
             'anniversary_date' => 'date',
             'dietary_restrictions' => 'array',
+            'food_preferences' => 'array',
             'drink_preferences' => 'array',
             'ambience_preferences' => 'array',
         ];

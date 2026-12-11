@@ -45,8 +45,10 @@ class CompanionProfileApiTest extends TestCase
             'birth_date' => '1995-08-14',
             'anniversary_date' => '2022-06-12',
             'dietary_restrictions' => ['Sem Glúten'],
+            'food_preferences' => ['Batata Frita', 'Frutos do Mar', 'Chocolate'],
             'drink_preferences' => ['Pinot Noir', 'Whisky Single Malt', 'Sem Álcool'],
             'ambience_preferences' => ['Luz de Velas', 'Jardim Secreto'],
+            'taste_notes' => 'Ama batata frita crocante e sobremesas com chocolate.',
         ]);
 
         $createResponse
@@ -56,8 +58,10 @@ class CompanionProfileApiTest extends TestCase
             ->assertJsonPath('data.birth_date', '1995-08-14')
             ->assertJsonPath('data.anniversary_date', '2022-06-12')
             ->assertJsonPath('data.dietary_restrictions', ['Sem Glúten'])
+            ->assertJsonPath('data.food_preferences', ['Batata Frita', 'Frutos do Mar', 'Chocolate'])
             ->assertJsonPath('data.drink_preferences', ['Pinot Noir', 'Whisky Single Malt', 'Sem Álcool'])
-            ->assertJsonPath('data.ambience_preferences', ['Luz de Velas', 'Jardim Secreto']);
+            ->assertJsonPath('data.ambience_preferences', ['Luz de Velas', 'Jardim Secreto'])
+            ->assertJsonPath('data.taste_notes', 'Ama batata frita crocante e sobremesas com chocolate.');
 
         $companionId = $createResponse->json('data.id');
 
@@ -75,14 +79,18 @@ class CompanionProfileApiTest extends TestCase
 
         $updateResponse = $this->putJson("/api/v1/companions/{$companionId}", [
             'name' => 'Mariana Fontes',
+            'food_preferences' => ['Frutos do Mar', 'Chocolate'],
             'drink_preferences' => ['Espumante Brut', 'Drinks Autorais'],
+            'taste_notes' => 'Prefere lugares acolhedores e sobremesa de chocolate.',
         ]);
 
         $updateResponse
             ->assertStatus(200)
             ->assertJsonPath('data.name', 'Mariana Fontes')
+            ->assertJsonPath('data.food_preferences', ['Frutos do Mar', 'Chocolate'])
             ->assertJsonPath('data.drink_preferences', ['Espumante Brut', 'Drinks Autorais'])
-            ->assertJsonPath('data.dietary_restrictions', ['Sem Glúten']);
+            ->assertJsonPath('data.dietary_restrictions', ['Sem Glúten'])
+            ->assertJsonPath('data.taste_notes', 'Prefere lugares acolhedores e sobremesa de chocolate.');
 
         $deleteResponse = $this->deleteJson("/api/v1/companions/{$companionId}");
         $deleteResponse->assertStatus(204);

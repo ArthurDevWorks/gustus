@@ -67,7 +67,7 @@ export default function CadastroPage() {
         password_confirmation: passwordConfirmation,
       });
 
-      router.push("/");
+      router.push("/curador");
     } catch (error) {
       if (error instanceof ApiError) {
         setFieldErrors(error.errors ?? {});
@@ -241,7 +241,7 @@ export default function CadastroPage() {
             </Link>
           </p>
           <Link
-            href="/"
+            href="/curador"
             className="font-sans text-[12px] font-semibold text-on-surface-variant hover:text-primary-container"
           >
             Voltar ao Curador

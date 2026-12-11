@@ -9,9 +9,10 @@ export interface CompanionCarouselProps {
   isLoadingAuth: boolean;
   isLoadingCompanions: boolean;
   companions: CompanionProfile[];
-  selectedCompanionId: string | null;
+  selectedCompanionIds: string[];
   errorMessage: string | null;
-  onSelectCompanion: (companionId: string | null) => void;
+  onToggleCompanion: (companionId: string) => void;
+  onClearCompanions: () => void;
   onOpenNewModal: () => void;
   onOpenEditModal: (companion: CompanionProfile) => void;
 }
@@ -38,32 +39,49 @@ export function CompanionCarousel({
   isLoadingAuth,
   isLoadingCompanions,
   companions,
-  selectedCompanionId,
+  selectedCompanionIds,
   errorMessage,
-  onSelectCompanion,
+  onToggleCompanion,
+  onClearCompanions,
   onOpenNewModal,
   onOpenEditModal,
 }: CompanionCarouselProps) {
+  const isSoloSelected = selectedCompanionIds.length === 0;
+  const experienceBadge =
+    selectedCompanionIds.length === 0
+      ? "Experiência Individual"
+      : selectedCompanionIds.length === 1
+        ? "Experiência a Dois"
+        : `Grupo (${1 + selectedCompanionIds.length} pessoas)`;
+
   return (
     <section
       aria-labelledby="companion-carousel-heading"
       className="flex min-w-0 flex-col gap-3"
     >
       <div className="flex flex-col gap-1">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2
             id="companion-carousel-heading"
             className="font-serif text-[20px] font-semibold leading-7 text-primary"
           >
-            Com quem você vai dividir a mesa?
+            Quem vai dividir a mesa?
           </h2>
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-outline">
-            Passo 2 de 2
-          </span>
+          <div className="flex items-center gap-2">
+            {isAuthenticated ? (
+              <span className="rounded-full bg-gold-light-tint px-2.5 py-0.5 font-sans text-[11px] font-semibold text-secondary">
+                {experienceBadge}
+              </span>
+            ) : null}
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-outline">
+              Passo 2 de 2
+            </span>
+          </div>
         </div>
         <p className="font-sans text-[13px] leading-5 text-on-surface-variant">
-          O Gustus cruza instantaneamente restrições alimentares, bebidas
-          prediletas e clima ideal de cada perfil.
+          Escolha viver uma experiência individual, a dois ou com vários
+          acompanhantes. O Gustus cruza restrições alimentares, bebidas
+          prediletas e clima ideal de cada perfil selecionado.
         </p>
       </div>
 
@@ -80,7 +98,7 @@ export function CompanionCarousel({
             </span>
             <p className="font-sans text-[14px] leading-5 text-on-surface">
               Entre ou crie sua conta gratuita para salvar acompanhantes,
-              alergias e bebidas favoritas entre suas noites.
+              alergias e bebidas favoritas entre suas experiências.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2.5">
@@ -109,13 +127,50 @@ export function CompanionCarousel({
             </p>
           ) : null}
 
-          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pt-1 pb-3 md:mx-0 md:px-0">
+          <div className="-mx-5 flex snap-x gap-4 overflow-x-auto px-5 pt-1 pb-3 md:-mx-1 md:px-1">
+            <button
+              type="button"
+              onClick={onClearCompanions}
+              aria-pressed={isSoloSelected}
+              className={`snap-start flex w-56 shrink-0 flex-col justify-between gap-3 rounded-[1rem] border p-4 text-left shadow-level-1 transition-all duration-150 cursor-pointer ${
+                isSoloSelected
+                  ? "border-primary-container bg-wine-soft-tint ring-2 ring-primary-container"
+                  : "border-border-delicate bg-surface-card hover:bg-surface-cream-hover"
+              }`}
+            >
+              <div className="flex items-center gap-3">
+                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-secondary/15 font-serif text-[15px] font-semibold text-primary">
+                  EU
+                  {isSoloSelected ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -right-1 -bottom-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-surface-card bg-secondary-accent text-[10px] text-white"
+                    >
+                      ✓
+                    </span>
+                  ) : null}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="truncate font-sans text-[15px] font-semibold text-primary">
+                    Só eu
+                  </h3>
+                  <p className="truncate font-sans text-[12px] text-secondary">
+                    Experiência Individual
+                  </p>
+                </div>
+              </div>
+              <p className="font-sans text-[11px] leading-4 text-on-surface-variant">
+                Sem acompanhantes — curadoria exclusiva no seu ritmo e paladar.
+              </p>
+            </button>
+
             {isLoadingCompanions ? (
               <div className="h-36 w-64 shrink-0 rounded-[1rem] border border-border-delicate bg-surface-card/70 animate-pulse" />
             ) : (
               companions.map((companion) => {
-                const isSelected = companion.id === selectedCompanionId;
+                const isSelected = selectedCompanionIds.includes(companion.id);
                 const tags = [
+                  ...(companion.food_preferences ?? []),
                   ...companion.drink_preferences,
                   ...companion.dietary_restrictions,
                   ...companion.ambience_preferences,
@@ -133,9 +188,7 @@ export function CompanionCarousel({
                     <div className="flex items-start justify-between gap-2">
                       <button
                         type="button"
-                        onClick={() =>
-                          onSelectCompanion(isSelected ? null : companion.id)
-                        }
+                        onClick={() => onToggleCompanion(companion.id)}
                         aria-pressed={isSelected}
                         className="flex min-w-0 flex-1 items-center gap-3 text-left cursor-pointer"
                       >
@@ -170,21 +223,28 @@ export function CompanionCarousel({
                       </button>
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5">
-                      {tags.length > 0 ? (
-                        tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center rounded-full bg-gold-light-tint px-2.5 py-0.5 font-sans text-[11px] font-semibold text-on-surface-variant"
-                          >
-                            {tag}
+                    <div className="flex flex-col gap-1.5">
+                      <div className="flex flex-wrap gap-1.5">
+                        {tags.length > 0 ? (
+                          tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="inline-flex items-center rounded-full bg-gold-light-tint px-2.5 py-0.5 font-sans text-[11px] font-semibold text-on-surface-variant"
+                            >
+                              {tag}
+                            </span>
+                          ))
+                        ) : (
+                          <span className="font-sans text-[11px] text-outline">
+                            Adicione gostos e preferências
                           </span>
-                        ))
-                      ) : (
-                        <span className="font-sans text-[11px] text-outline">
-                          Sem restrições cadastradas
-                        </span>
-                      )}
+                        )}
+                      </div>
+                      {companion.taste_notes ? (
+                        <p className="line-clamp-1 font-sans text-[11px] text-on-surface-variant/85">
+                          “{companion.taste_notes}”
+                        </p>
+                      ) : null}
                     </div>
                   </div>
                 );

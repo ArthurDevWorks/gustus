@@ -25,8 +25,10 @@ class CompanionProfileResource extends JsonResource
             'birth_date' => $this->birth_date?->format('Y-m-d'),
             'anniversary_date' => $this->anniversary_date?->format('Y-m-d'),
             'dietary_restrictions' => $this->dietary_restrictions ?? [],
+            'food_preferences' => $this->food_preferences ?? [],
             'drink_preferences' => $this->drink_preferences ?? [],
             'ambience_preferences' => $this->ambience_preferences ?? [],
+            'taste_notes' => $this->taste_notes,
             'created_at' => $this->created_at?->toIso8601String(),
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];

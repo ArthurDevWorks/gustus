@@ -15,12 +15,14 @@ import {
   logoutAccount,
   registerAccount,
 } from "@/lib/api/auth";
+import { ApiError } from "@/lib/api/client";
 import {
   clearStoredAuthToken,
   getStoredAuthToken,
   setStoredAuthToken,
 } from "@/lib/api/client";
 import type { LoginPayload, RegisterPayload, User } from "@/lib/api/types";
+import { clearOfflineVoucherWallet } from "@/lib/vouchers/offlineCache";
 
 export interface AuthContextValue {
   user: User | null;
@@ -30,6 +32,7 @@ export interface AuthContextValue {
   register: (payload: RegisterPayload) => Promise<User>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
+  updateUser: (nextUser: User) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -57,9 +60,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const currentUser = await fetchCurrentUser(storedToken);
       setToken(storedToken);
       setUser(currentUser);
-    } catch {
-      clearStoredAuthToken();
-      setToken(null);
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        clearStoredAuthToken();
+        setToken(null);
+      }
       setUser(null);
     } finally {
       setIsLoading(false);
@@ -85,10 +90,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           setToken(storedToken);
           setUser(currentUser);
         }
-      } catch {
-        clearStoredAuthToken();
+      } catch (error) {
+        if (error instanceof ApiError && error.status === 401) {
+          clearStoredAuthToken();
+          if (isActive) {
+            setToken(null);
+          }
+        }
         if (isActive) {
-          setToken(null);
           setUser(null);
         }
       } finally {
@@ -139,9 +148,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Clear local session even if the server token was already invalidated.
     } finally {
       clearStoredAuthToken();
+      clearOfflineVoucherWallet();
       setToken(null);
       setUser(null);
     }
+  }, []);
+
+  const updateUser = useCallback((nextUser: User): void => {
+    setUser(nextUser);
   }, []);
 
   const value = useMemo<AuthContextValue>(
@@ -153,8 +167,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       register,
       logout,
       refreshUser: restoreSession,
+      updateUser,
     }),
-    [user, token, isLoading, login, register, logout, restoreSession],
+    [
+      user,
+      token,
+      isLoading,
+      login,
+      register,
+      logout,
+      restoreSession,
+      updateUser,
+    ],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

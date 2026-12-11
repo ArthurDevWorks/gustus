@@ -44,8 +44,10 @@ class CompanionController extends Controller
             'birth_date' => $validated['birth_date'] ?? null,
             'anniversary_date' => $validated['anniversary_date'] ?? null,
             'dietary_restrictions' => $validated['dietary_restrictions'] ?? [],
+            'food_preferences' => $validated['food_preferences'] ?? [],
             'drink_preferences' => $validated['drink_preferences'] ?? [],
             'ambience_preferences' => $validated['ambience_preferences'] ?? [],
+            'taste_notes' => $validated['taste_notes'] ?? null,
         ];
 
         $companion = $request->user()->companions()->create($attributes);

@@ -8,7 +8,7 @@ export interface AppShellProps {
 }
 
 const DESKTOP_LINKS = [
-  { href: "/", label: "Curador" },
+  { href: "/curador", label: "Curador" },
   { href: "/modo-sair", label: "Modo Sair" },
   { href: "/modo-casa", label: "Modo Casa" },
   { href: "/bebidas", label: "Guia de Bebidas" },

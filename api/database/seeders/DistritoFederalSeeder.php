@@ -324,6 +324,60 @@ class DistritoFederalSeeder extends Seeder
                 'benefit_title' => '2 Taças de Vinho do Porto para o brinde final',
                 'benefit_rules' => 'Válido no jantar para casais com voucher ativo.',
             ],
+            [
+                'region' => 'Asa Sul',
+                'name' => "O'Rilley Jazz & Whisky Pub",
+                'slug' => 'orilley-jazz-whisky-pub',
+                'cuisine_type' => 'Pub, Whisky Bar & Petiscos',
+                'price_tier' => 3,
+                'ambience_tags' => ['pub', 'whisky-bar', 'jazz', 'blues', 'musica-controlada', 'petiscos'],
+                'dietary_support' => ['sem-gluten', 'vegetariano'],
+                'latitude' => -15.81420000,
+                'longitude' => -47.90180000,
+                'rating' => 4.9,
+                'address' => 'CLS 409 Bloco C Loja 34, Asa Sul',
+                'description' => 'Pub de madeira e meia-luz com trilha de blues, jazz e folk em volume controlado, carta com mais de 40 whiskies (single malts, bourbons e blendeds), coquetelaria clássica e petiscos de bar.',
+                'image_url' => '/images/places/casa-do-malte-brasilia.jpg',
+                'whatsapp' => '5561991001016',
+                'benefit_title' => 'Mix de Castanhas Defumadas & 1º Whisky Sour ou Dose com 50% OFF',
+                'benefit_rules' => 'Válido no balcão ou salão mediante voucher ativo no aplicativo.',
+            ],
+            [
+                'region' => 'Lago Sul',
+                'name' => 'The Oak & Blues Speakeasy',
+                'slug' => 'the-oak-blues-speakeasy',
+                'cuisine_type' => 'Whisky Lounge, Speakeasy & Petiscos',
+                'price_tier' => 4,
+                'ambience_tags' => ['pub', 'whisky-bar', 'blues', 'jazz', 'meia-luz', 'musica-controlada', 'single-malt'],
+                'dietary_support' => ['sem-gluten', 'sem-lactose'],
+                'latitude' => -15.83890000,
+                'longitude' => -47.88020000,
+                'rating' => 4.9,
+                'address' => 'QI 11 Bloco G Loja 18, Lago Sul',
+                'description' => 'Lounge reservado com vinil de jazz e blues em acústica controlada, gelo cristalino esculpido para doses cowboy ou on the rocks, drinks clássicos de whisky e porções defumadas.',
+                'image_url' => '/images/places/casa-do-malte-brasilia.jpg',
+                'whatsapp' => '5561991001017',
+                'benefit_title' => 'Porção de Croquetas de Costela Defumada de boas-vindas',
+                'benefit_rules' => 'Cortesia mediante pedido de 1 drink ou dose de whisky da carta.',
+            ],
+            [
+                'region' => 'Sudoeste',
+                'name' => 'Old Barrel Country & Malt House',
+                'slug' => 'old-barrel-country-malt',
+                'cuisine_type' => 'Country Pub, Bourbon Bar & Gastropub',
+                'price_tier' => 3,
+                'ambience_tags' => ['pub', 'whisky-bar', 'country', 'blues', 'musica-controlada', 'petiscos'],
+                'dietary_support' => ['sem-gluten', 'vegetariano'],
+                'latitude' => -15.79980000,
+                'longitude' => -47.92610000,
+                'rating' => 4.8,
+                'address' => 'CLSW 303 Bloco B Loja 12, Sudoeste',
+                'description' => 'Pub de inspiração americana com música country e blues suave para conversar, foco em Tennessee whiskey, bourbons e scotches servidos puros ou com gelo e petiscos na brasa.',
+                'image_url' => '/images/places/cave-planalto-selecoes.jpg',
+                'whatsapp' => '5561991001018',
+                'benefit_title' => 'Tábua Pocket de Queijos Curados & Amêndoas Defumadas',
+                'benefit_rules' => 'Válido para experiências individuais ou em grupo com voucher ativo.',
+            ],
         ];
 
         $defaultPinHash = Hash::make('4820');
@@ -347,6 +401,7 @@ class DistritoFederalSeeder extends Seeder
                     'is_partner' => true,
                     'address' => $item['address'],
                     'description' => $item['description'],
+                    'image_url' => $item['image_url'] ?? null,
                 ]
             );
 
@@ -393,6 +448,7 @@ class DistritoFederalSeeder extends Seeder
                 'rating' => 4.9,
                 'address' => 'CLS 211 Bloco B Loja 16, Asa Sul',
                 'description' => 'Adega climatizada especializada em vinhos de terroir e espumantes com entrega rápida no Plano Piloto.',
+                'image_url' => '/images/places/adega-emporio-cerrado.jpg',
                 'whatsapp' => '5561992002001',
             ],
             [
@@ -407,6 +463,7 @@ class DistritoFederalSeeder extends Seeder
                 'rating' => 4.9,
                 'address' => 'QI 11 Bloco O Loja 04, Lago Sul',
                 'description' => 'Boutique dedicada a single malts escoceses, bourbons, gins artesanais e taças de cristal.',
+                'image_url' => '/images/places/casa-do-malte-brasilia.jpg',
                 'whatsapp' => '5561992002002',
             ],
             [
@@ -421,6 +478,7 @@ class DistritoFederalSeeder extends Seeder
                 'rating' => 4.8,
                 'address' => 'CLN 305 Bloco D Loja 22, Asa Norte',
                 'description' => 'Curadoria de vinhos orgânicos, kits de coquetelaria autoral e elixires botânicos zero álcool.',
+                'image_url' => '/images/places/cave-planalto-selecoes.jpg',
                 'whatsapp' => '5561992002003',
             ],
         ];
@@ -446,6 +504,7 @@ class DistritoFederalSeeder extends Seeder
                     'is_partner' => true,
                     'address' => $item['address'],
                     'description' => $item['description'],
+                    'image_url' => $item['image_url'] ?? null,
                 ]
             );
 

@@ -25,7 +25,7 @@ export const FORMAT_OPTIONS: FormatOption[] = [
     shortLabel: "Modo Casa",
     badge: "Menu em 3 Tempos",
     description:
-      "Passo a passo sob medida para cozinhar juntos, harmonização de adegas parceiras e trilha sonora imersiva.",
+      "Passo a passo sob medida para cozinhar no seu ritmo, harmonização de adegas parceiras e trilha sonora imersiva.",
   },
   {
     value: "both",
@@ -33,7 +33,7 @@ export const FORMAT_OPTIONS: FormatOption[] = [
     shortLabel: "Dossiê Duplo",
     badge: "Comparativo",
     description:
-      "Apresentamos o melhor roteiro de saída lado a lado com um menu artesanal para decidirem com uma taça na mão.",
+      "Apresentamos o melhor roteiro de saída lado a lado com um menu artesanal para decidir com uma taça na mão.",
   },
 ];
 
@@ -56,7 +56,7 @@ export function FormatSelector({
           id="format-selector-heading"
           className="font-serif text-[20px] font-semibold leading-7 text-primary"
         >
-          Formato da Noite
+          Formato da Experiência
         </h2>
         <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.05em] text-outline">
           Passo 1 de 2

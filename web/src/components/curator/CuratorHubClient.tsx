@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useAuth } from "@/context/AuthContext";
 import { ApiError } from "@/lib/api/client";
 import { listCompanions } from "@/lib/api/companions";
+import { createDossier } from "@/lib/api/dossiers";
 import type { CompanionProfile } from "@/lib/api/types";
 import { CompanionCarousel } from "./CompanionCarousel";
 import { CompanionModal } from "./CompanionModal";
@@ -28,7 +29,7 @@ const QUICK_MOOD_TAGS: QuickMoodTag[] = [
   },
   {
     label: "Celebração especial",
-    snippet: "Celebração especial a dois",
+    snippet: "Celebração especial",
   },
   {
     label: "Vista para o Lago",
@@ -70,8 +71,8 @@ export function CuratorHubClient() {
   );
   const [selectedMode, setSelectedMode] = useState<CuratorMode>("out");
   const [companions, setCompanions] = useState<CompanionProfile[]>([]);
-  const [selectedCompanionId, setSelectedCompanionId] = useState<string | null>(
-    null,
+  const [selectedCompanionIds, setSelectedCompanionIds] = useState<string[]>(
+    [],
   );
   const [isLoadingCompanions, setIsLoadingCompanions] = useState(false);
   const [companionsError, setCompanionsError] = useState<string | null>(null);
@@ -81,6 +82,7 @@ export function CuratorHubClient() {
     useState<CompanionProfile | null>(null);
   const [nightNotes, setNightNotes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     let isActive = true;
@@ -102,13 +104,9 @@ export function CuratorHubClient() {
         }
 
         setCompanions(items);
-        setSelectedCompanionId((current) => {
-          if (current && items.some((item) => item.id === current)) {
-            return current;
-          }
-
-          return items[0]?.id ?? null;
-        });
+        setSelectedCompanionIds((current) =>
+          current.filter((id) => items.some((item) => item.id === id)),
+        );
       } catch (error) {
         if (!isActive) {
           return;
@@ -139,7 +137,10 @@ export function CuratorHubClient() {
     () => (user ? companions : []),
     [user, companions],
   );
-  const activeSelectedCompanionId = user ? selectedCompanionId : null;
+  const activeSelectedCompanionIds = useMemo(
+    () => (user ? selectedCompanionIds : []),
+    [user, selectedCompanionIds],
+  );
   const activeCompanionsError = user ? companionsError : null;
   const activeLoadingCompanions = user ? isLoadingCompanions : false;
 
@@ -159,11 +160,12 @@ export function CuratorHubClient() {
     return "Brasília • Curadoria DF";
   }, [user]);
 
-  const selectedCompanion = useMemo(
+  const selectedCompanions = useMemo(
     () =>
-      activeCompanions.find((item) => item.id === activeSelectedCompanionId) ??
-      null,
-    [activeCompanions, activeSelectedCompanionId],
+      activeCompanions.filter((item) =>
+        activeSelectedCompanionIds.includes(item.id),
+      ),
+    [activeCompanions, activeSelectedCompanionIds],
   );
 
   const selectedFormatLabel = useMemo(() => {
@@ -174,10 +176,28 @@ export function CuratorHubClient() {
   }, [selectedMode]);
 
   const summaryText = useMemo(() => {
-    const companionLabel = selectedCompanion?.name ?? "Para a noite";
+    let companionLabel = "Individual (Só você)";
+
+    if (selectedCompanions.length === 1) {
+      companionLabel = `A dois com ${selectedCompanions[0].name}`;
+    } else if (selectedCompanions.length > 1) {
+      companionLabel = `${selectedCompanions.map((item) => item.name).join(", ")} (${1 + selectedCompanions.length} pessoas)`;
+    }
 
     return `${companionLabel} • ${selectedFormatLabel}`;
-  }, [selectedCompanion, selectedFormatLabel]);
+  }, [selectedCompanions, selectedFormatLabel]);
+
+  const handleToggleCompanion = (companionId: string) => {
+    setSelectedCompanionIds((current) =>
+      current.includes(companionId)
+        ? current.filter((id) => id !== companionId)
+        : [...current, companionId],
+    );
+  };
+
+  const handleClearCompanions = () => {
+    setSelectedCompanionIds([]);
+  };
 
   const handleAppendQuickTag = (snippet: string) => {
     setNightNotes((current) => {
@@ -214,34 +234,65 @@ export function CuratorHubClient() {
       return [...current, saved];
     });
 
-    setSelectedCompanionId(saved.id);
+    setSelectedCompanionIds((current) =>
+      current.includes(saved.id) ? current : [...current, saved.id],
+    );
     setModalOpen(false);
     setEditingCompanion(null);
   };
 
   const handleCompanionDeleted = (deletedId: string) => {
-    setCompanions((current) => {
-      const remaining = current.filter((item) => item.id !== deletedId);
-
-      setSelectedCompanionId((selected) =>
-        selected === deletedId ? (remaining[0]?.id ?? null) : selected,
-      );
-
-      return remaining;
-    });
+    setCompanions((current) => current.filter((item) => item.id !== deletedId));
+    setSelectedCompanionIds((current) =>
+      current.filter((id) => id !== deletedId),
+    );
 
     setModalOpen(false);
     setEditingCompanion(null);
   };
 
-  const handleSubmitCuration = () => {
+  const handleSubmitCuration = async () => {
     setIsSubmitting(true);
+    setSubmitError(null);
+
+    const trimmedNotes = nightNotes.trim();
+    const selectedIds = selectedCompanions.map((item) => item.id);
+
+    if (user !== null) {
+      try {
+        const created = await createDossier({
+          mode: selectedMode,
+          companion_id: selectedIds.length === 1 ? selectedIds[0] : null,
+          companion_ids: selectedIds,
+          occasion_context: trimmedNotes || null,
+        });
+
+        if (typeof window !== "undefined") {
+          window.sessionStorage.removeItem(CURATOR_DRAFT_STORAGE_KEY);
+        }
+
+        router.push(`/dossie/${created.id}`);
+        return;
+      } catch (error) {
+        if (error instanceof ApiError) {
+          setSubmitError(error.message);
+        } else {
+          setSubmitError(
+            "Não foi possível gerar seu dossiê agora. Tente novamente.",
+          );
+        }
+
+        setIsSubmitting(false);
+        return;
+      }
+    }
 
     const draft = {
       mode: selectedMode,
-      companionId: selectedCompanion?.id ?? null,
-      companionName: selectedCompanion?.name ?? null,
-      occasionContext: nightNotes.trim(),
+      companionId: selectedIds.length === 1 ? selectedIds[0] : null,
+      companionIds: selectedIds,
+      companionNames: selectedCompanions.map((item) => item.name),
+      occasionContext: trimmedNotes,
       updatedAt: new Date().toISOString(),
     };
 
@@ -278,7 +329,7 @@ export function CuratorHubClient() {
         </h1>
 
         <p className="max-w-xl font-sans text-[15px] leading-6 text-on-surface-variant">
-          O que o seu paladar e o coração pedem para esta noite a dois?
+          O que o seu paladar pede para este momento — só você, a dois ou em grupo?
         </p>
       </section>
 
@@ -292,9 +343,10 @@ export function CuratorHubClient() {
         isLoadingAuth={isLoadingAuth}
         isLoadingCompanions={activeLoadingCompanions}
         companions={activeCompanions}
-        selectedCompanionId={activeSelectedCompanionId}
+        selectedCompanionIds={activeSelectedCompanionIds}
         errorMessage={activeCompanionsError}
-        onSelectCompanion={setSelectedCompanionId}
+        onToggleCompanion={handleToggleCompanion}
+        onClearCompanions={handleClearCompanions}
         onOpenNewModal={handleOpenNewModal}
         onOpenEditModal={handleOpenEditModal}
       />
@@ -352,10 +404,19 @@ export function CuratorHubClient() {
       </section>
 
       <div className="fixed inset-x-0 bottom-16 z-40 border-t border-border-delicate bg-canvas-cream/95 px-5 py-3 backdrop-blur-md md:static md:border-t-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
-        <div className="mx-auto max-w-md md:max-w-none">
+        <div className="mx-auto flex max-w-md flex-col gap-2 md:max-w-none">
+          {submitError ? (
+            <div
+              role="alert"
+              className="rounded-[0.5rem] border border-error/30 bg-wine-soft-tint px-3.5 py-2 font-sans text-[13px] text-error md:max-w-md"
+            >
+              {submitError}
+            </div>
+          ) : null}
+
           <button
             type="button"
-            onClick={handleSubmitCuration}
+            onClick={() => void handleSubmitCuration()}
             disabled={isSubmitting}
             className="group flex w-full items-center justify-between rounded-[0.5rem] bg-primary-container px-5 py-3.5 text-left text-white shadow-level-2 transition-all hover:bg-primary active:scale-[0.98] disabled:opacity-75 cursor-pointer md:max-w-md"
           >

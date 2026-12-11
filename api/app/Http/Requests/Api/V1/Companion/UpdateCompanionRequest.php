@@ -31,10 +31,13 @@ class UpdateCompanionRequest extends FormRequest
             'anniversary_date' => ['nullable', 'date'],
             'dietary_restrictions' => ['nullable', 'array'],
             'dietary_restrictions.*' => ['string', 'max:60'],
+            'food_preferences' => ['nullable', 'array', 'max:20'],
+            'food_preferences.*' => ['string', 'max:60'],
             'drink_preferences' => ['nullable', 'array'],
             'drink_preferences.*' => ['string', 'max:60'],
             'ambience_preferences' => ['nullable', 'array'],
             'ambience_preferences.*' => ['string', 'max:60'],
+            'taste_notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
 }

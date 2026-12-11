@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
@@ -83,5 +84,14 @@ class Place extends Model
     public function beverages(): HasMany
     {
         return $this->hasMany(Beverage::class, 'partner_place_id');
+    }
+
+    /**
+     * Get curated beverages and drinks offered on-premise by this establishment.
+     */
+    public function offeredBeverages(): BelongsToMany
+    {
+        return $this->belongsToMany(Beverage::class, 'beverage_places', 'place_id', 'beverage_id')
+            ->withTimestamps();
     }
 }

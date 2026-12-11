@@ -39,7 +39,7 @@ export default function LoginPage() {
 
     try {
       await login({ email: trimmedEmail, password });
-      router.push("/");
+      router.push("/curador");
     } catch (error) {
       if (error instanceof ApiError) {
         setFieldErrors(error.errors ?? {});
@@ -62,7 +62,7 @@ export default function LoginPage() {
           Bem-vindo de volta
         </h1>
         <p className="max-w-[320px] font-sans text-[13px] leading-5 text-on-surface-variant">
-          Acesse sua conta para planejar noites gastronômicas inesquecíveis a
+          Acesse sua conta para planejar experiências gastronômicas inesquecíveis a
           dois na capital federal.
         </p>
       </header>
@@ -170,7 +170,7 @@ export default function LoginPage() {
             </Link>
           </p>
           <Link
-            href="/"
+            href="/curador"
             className="font-sans text-[12px] font-semibold text-on-surface-variant hover:text-primary-container"
           >
             Explorar o Curador como visitante
