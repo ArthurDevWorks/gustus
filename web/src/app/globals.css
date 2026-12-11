@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+:root {
+  --canvas-cream: #fdfbf7;
+  --surface-card: #ffffff;
+  --surface-cream-hover: #f4efe6;
+  --primary-container: #4a0e17;
+  --primary-container-active: #380a11;
+  --primary: #2a0006;
+  --wine-soft-tint: #faf0f1;
+  --secondary-accent: #d97757;
+  --secondary: #99462a;
+  --tertiary-accent: #e5a93c;
+  --gold-light-tint: #fdf6ea;
+  --on-surface: #1b1b21;
+  --on-surface-charcoal: #1e1e24;
+  --on-surface-variant: #544343;
+  --border-delicate: #ede4da;
+  --error: #ba1a1a;
+}
+
+@theme inline {
+  --color-canvas-cream: var(--canvas-cream);
+  --color-surface-card: var(--surface-card);
+  --color-surface-cream-hover: var(--surface-cream-hover);
+  --color-primary-container: var(--primary-container);
+  --color-primary-container-active: var(--primary-container-active);
+  --color-primary: var(--primary);
+  --color-wine-soft-tint: var(--wine-soft-tint);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-secondary: var(--secondary);
+  --color-tertiary-accent: var(--tertiary-accent);
+  --color-gold-light-tint: var(--gold-light-tint);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-charcoal: var(--on-surface-charcoal);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-border-delicate: var(--border-delicate);
+  --color-error: var(--error);
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #fdfbf7;
+    color: #1b1b21;
+    font-family: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}

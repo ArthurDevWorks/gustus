@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface": "#fbf8ff", "outline-variant": "#d9c1c1", "secondary-container": "#fe9572", "gold-light-tint": "#FDF6EA", "surface-container-high": "#eae7ef", "on-primary-fixed-variant": "#763037", "inverse-primary": "#ffb3b6", "on-secondary-fixed-variant": "#7a2f15", "error-container": "#ffdad6", "surface-dim": "#dbd9e1", "on-surface": "#1b1b21", "tertiary": "#180e00", "on-primary-container": "#ca7379", "on-tertiary-fixed": "#281900", "outline": "#867273", "surface-container-low": "#f5f2fb", "tertiary-container": "#342100", "error": "#ba1a1a", "on-secondary-container": "#762c12", "primary": "#2a0006", "surface-cream-hover": "#F4EFE6", "surface-tint": "#93474d", "inverse-surface": "#303036", "tertiary-fixed": "#ffdead", "primary-container": "#4a0e17", "tertiary-fixed-dim": "#fabc4d", "on-background": "#1b1b21", "wine-soft-tint": "#FAF0F1", "secondary-fixed-dim": "#ffb59e", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#f2eff8", "secondary": "#99462a", "on-tertiary-fixed-variant": "#604100", "primary-fixed": "#ffdada", "surface-container": "#efecf5", "primary-fixed-dim": "#ffb3b6", "surface-container-highest": "#e4e1ea", "surface-card": "#FFFFFF", "canvas-cream": "#FDFBF7", "on-error": "#ffffff", "on-secondary": "#ffffff", "on-secondary-fixed": "#390b00", "on-tertiary-container": "#b88212", "on-surface-variant": "#544343", "border-delicate": "#EDE4DA", "on-error-container": "#93000a", "on-primary-fixed": "#3d040e", "surface-bright": "#fbf8ff", "secondary-fixed": "#ffdbd0", "on-tertiary": "#ffffff", "background": "#fbf8ff", "surface-variant": "#e4e1ea" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-desktop": "2rem", "margin": "1.25rem", "margin-desktop": "3rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter": "1.25rem" }, fontFamily: { "label-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "display-hero-mobile": ["Playfair Display"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "display-hero": ["Playfair Display"], "body-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "display-hero-mobile": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["26px", { "lineHeight": "34px", "fontWeight": "500" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(42,0,6,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Gustus Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xdahi4NssHy_Jkom70MtnYKY4p78-K4Rl30TFDk_a8PsX5G6VLr0R6CxRgY-YbhwTL4DWEO65saAB1bliaEuXL_cs83HyDGsBlWm0FFSUPmZNESIBwEexoY3SGti-MhKHjdhCAT0qDtAUy0iESZ0Y_JeFnA-yG8oRJG84SSO9p7kabCMgDUKeVBc5K1PdRrA_J2oWr-28ZZW3CkNKgnokw9Ihq15aLV1toq8BNDt_38f0NUND5g9ghOQ"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary-container leading-none tracking-tight">Gustus</span><span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-0.5">Alta Gastronomia a Dois</span></div></div><div class="flex items-center gap-space-sm"><div class="hidden sm:flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface font-semibold">Casal Membro</span><span class="font-label-sm text-label-sm text-secondary">Distrito Federal</span></div><div class="relative flex items-center justify-center p-0.5 rounded-full bg-gold-light-tint"><img alt="Gustus Logo" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSZZ9cOM22GpZei-RO6urM5SQ-SrSpcWXA9xfSZMWqjATW3yFB_YteNG6tMHuleGU-UQ8SgW03THI_3A-OmZmAtn3FofFfX9bAsV7QR8hpO6ZGwpy1scJPG39CGz9eHpStcbG6dM3MHCOFrFsBEI_R_Czn533ZtCo2hlneRYlTgCbCk8F9KKM_DoVV2loPQ1nJfg8ZT5ZGThSMpsiR_YabKQsjlepSUQP7lTICZ5uMUtGMN8LLNefl"><span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full px-margin pb-32">
+<!-- 1. Saudação Editorial Intimista -->
+<section class="mt-4 mb-8">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-light-tint mb-3 shadow-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-sm text-label-sm text-secondary tracking-wider uppercase">Brasília • 19:40</span>
+</div>
+<h1 class="font-display-hero-mobile text-display-hero-mobile text-primary tracking-tight leading-tight">
+      Boa noite, <span class="italic font-normal">Lucas</span>.
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-sm leading-relaxed">
+      O que o seu paladar e o coração pedem para esta noite a dois?
+    </p>
+</section>
+<!-- 2. Escolha do Formato da Noite -->
+<section class="mb-10">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">room_service</span>
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-normal">Formato da Noite</h2>
+</div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Passo 1 de 2</span>
+</div>
+<div class="grid grid-cols-1 gap-3.5" id="format-selector-group">
+<!-- Opção: Sair de Casa -->
+<button class="format-card group relative w-full text-left p-4 rounded-xl transition-all duration-200 shadow-sm active:scale-[0.99] selected-format bg-surface-card" onclick="selectFormat(this, 'sair')" type="button">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-primary-container shrink-0 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">restaurant</span>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-[18px] leading-snug text-primary">Sair de Casa</h3>
+
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+              Mesa reservada com iluminação tênue nos melhores bistrôs do Lago Sul e Asa Sul, com boas-vindas do sommelier.
+            </p>
+</div>
+<div class="check-icon absolute top-4 right-4 w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center hidden">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</button>
+<!-- Opção: Fazer em Casa -->
+<button class="format-card group relative w-full text-left p-4 rounded-xl transition-all duration-200 shadow-sm active:scale-[0.99] hover:bg-surface-cream-hover bg-surface-card" onclick="selectFormat(this, 'casa')" type="button">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-secondary shrink-0 group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[26px]">skillet</span>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-[18px] leading-snug text-primary">Fazer em Casa</h3>
+
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+              Passo a passo sob medida para cozinhar juntos, harmonização selecionada da adega e trilha sonora imersiva.
+            </p>
+</div>
+<div class="check-icon absolute top-4 right-4 w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center hidden">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</button>
+<!-- Opção: Ver Ambas -->
+<button class="format-card group relative w-full text-left p-4 rounded-xl transition-all duration-200 shadow-sm active:scale-[0.99] hover:bg-surface-cream-hover ring-2 ring-primary-container bg-wine-soft-tint" onclick="selectFormat(this, 'ambas')" type="button">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-low flex items-center justify-center text-on-surface shrink-0 group-hover:bg-primary-container group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined text-[26px]">compare_arrows</span>
+</div>
+<div class="flex-1 min-w-0 pr-6">
+<div class="flex items-center gap-2">
+<h3 class="font-headline-sm text-[18px] leading-snug text-primary">Ver Ambas as Opções</h3>
+
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-snug">
+              Apresentamos o melhor roteiro de saída lado a lado com um menu artesanal para decidirem com uma taça na mão.
+            </p>
+</div>
+<div class="check-icon absolute top-4 right-4 w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">check</span>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- 3. Seleção de Acompanhante(s) -->
+<section class="mb-10">
+<div class="mb-3">
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-secondary text-[20px]">favorite</span>
+<h2 class="font-headline-sm text-headline-sm text-primary tracking-normal">Com quem você vai dividir a mesa?</h2>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">O Gustus cruza instantaneamente as restrições alimentares, alergias e taças prediletas de cada perfil.</p>
+</div>
+<!-- Carrossel Horizontal de Acompanhantes -->
+<div class="flex overflow-x-auto pt-1 pb-3 -mx-margin no-scrollbar snap-x px-6 gap-4">
+<!-- Acompanhante 1 (Mariana - Selecionada) -->
+<div class="companion-item snap-start shrink-0 w-64 p-4 rounded-xl bg-surface-card shadow-sm cursor-pointer transition-all duration-200 ring-2 ring-primary-container bg-wine-soft-tint" onclick="toggleCompanion(this, 'Mariana')">
+<div class="flex items-center gap-3 mb-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Close up photographic portrait of a smiling woman with warm ambient restaurant lighting, soft burgundy undertones, delicate earring, cinematic editorial look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl2vozPo8D1dMn2SUxVvMt2Ft0boNBvjXP5AkYV42yWyn7ksTfYu_oH6pXS-UX1vEfbDtN1z4fVHKhzpznMAGauJpYijP-ppzbQqGtbR2hvlSo-KXjYsYOX6RLCuVhdUVQS2eHqh0dD5GC74-T6JS0F9xt4gWscqKMHjpdgPCTj6HpT7xdtUdGf590rHBYkM1Ig7197-tQrKgN4YJ9xjv2ZjqKX1HaoSBSVZwk9pg">
+<span class="companion-check absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">done</span>
+</span>
+</div>
+<div class="min-w-0 flex-1">
+<h4 class="font-label-lg text-label-lg text-primary truncate">Mariana Dias</h4>
+<span class="font-label-sm text-label-sm text-secondary">Namorada • Membro Gustus</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gold-light-tint text-on-secondary-container font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">wine_bar</span> Pinot Noir
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">no_meals</span> Sem Glúten
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">candle</span> Luz de Velas
+          </span>
+</div>
+</div>
+<!-- Acompanhante 2 (Beatriz) -->
+<div class="companion-item snap-start shrink-0 w-64 p-4 rounded-xl bg-surface-card shadow-sm cursor-pointer transition-all duration-200 hover:bg-surface-cream-hover" onclick="toggleCompanion(this, 'Beatriz')">
+<div class="flex items-center gap-3 mb-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Portrait of an elegant woman in a cozy modern apartment, soft candle warm natural lighting, warm tone, natural joyful expression, fine art editorial" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYDuaUhFgCRxf4HP-26Egpg92qAOgQvKuzX-YG-ydgBD6_C5Wqub5kkRk5fThXsc7s26im95qLoXNds0cV-ya5_ZuYLIhhjrnRvnkhiSuWgVX6QPMpcd3qmJM9b9jdgEQB_kmozeMnkAnWkrGw2SI9Kl1aHMaaT6IPUyP6DUSdotLh2X0jT0g1yJ-48VVF2xN7W7pY-zGd9NhDjR4SkDiShmBEi9whcza-keBZ1Mk">
+<span class="companion-check hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">done</span>
+</span>
+</div>
+<div class="min-w-0 flex-1">
+<h4 class="font-label-lg text-label-lg text-primary truncate">Beatriz Fontes</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Esposa</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">set_meal</span> Frutos do Mar
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">block</span> Sem Lactose
+          </span>
+</div>
+</div>
+<!-- Acompanhante 3 (Carlos) -->
+<div class="companion-item snap-start shrink-0 w-64 p-4 rounded-xl bg-surface-card shadow-sm cursor-pointer transition-all duration-200 hover:bg-surface-cream-hover" onclick="toggleCompanion(this, 'Carlos')">
+<div class="flex items-center gap-3 mb-3">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover shadow-sm" data-alt="Profile portrait of a distinguished man in his 30s enjoying a lounge, warm golden hour ambient lighting, editorial mood, relaxed and sophisticated" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATxm8kqLQlSPQ4gRsCYwFu4JvbCN5UndV2D5QIVOtrkJhs226wL2uIJ6XGkopxCoBk4twbfMiv434rprxaPhOj3AijGen7T2FFINq_wOMEpX1STLLp3RUfHFfl-RufVIEdkpNs920IZToEmJydUsc317WBeyLcfyQBpK-0GCm2CwquQvc06ASjrUAa9Ae92atXv1cwB8aE-C97NDaUzwbebqYOjE_yRPmAnfIgFeM">
+<span class="companion-check hidden absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[12px]">done</span>
+</span>
+</div>
+<div class="min-w-0 flex-1">
+<h4 class="font-label-lg text-label-lg text-primary truncate">Carlos Eduardo</h4>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Amigo Gourmet</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+<span class="material-symbols-outlined text-[12px]">local_bar</span> Coquetelaria Autoral
+          </span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-[10px]">
+            Carnes Nobres
+          </span>
+</div>
+</div>
+<!-- Card de Ação: + Novo Acompanhante -->
+<button class="snap-start shrink-0 w-52 p-4 rounded-xl bg-surface-container-low/80 hover:bg-surface-container transition-all flex flex-col items-center justify-center text-center gap-2 group" onclick="openNewCompanionModal()" type="button">
+<div class="w-11 h-11 rounded-full bg-surface-card text-primary-container shadow-sm flex items-center justify-center group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[24px]">person_add</span>
+</div>
+<div>
+<span class="font-label-lg text-label-lg text-primary block">Novo Acompanhante</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Vincule em 1 toque</span>
+</div>
+</button>
+</div>
+</section>
+<!-- 4. Observações e Particularidades da Noite -->
+<section class="mb-8">
+<div class="flex items-center justify-between mb-2">
+<label class="font-headline-sm text-[18px] text-primary flex items-center gap-2" for="night-notes">
+<span class="material-symbols-outlined text-secondary text-[20px]">edit_note</span>
+        Desejos ou clima para hoje?
+      </label>
+<span class="font-label-sm text-label-sm text-outline">Opcional</span>
+</div>
+<div class="relative bg-surface-card rounded-xl shadow-sm p-3.5 focus-within:shadow-md transition-shadow">
+<textarea class="w-full bg-transparent text-body-md font-body-md text-on-surface placeholder:text-outline focus:outline-none resize-none leading-relaxed" id="night-notes" placeholder="Ex: Semana foi intensa, queremos ambiente calmo sem som alto, comemorando pequena vitória..." rows="3"></textarea>
+<!-- Tags rápidas de inspiração -->
+<div class="flex items-center gap-1.5 flex-wrap pt-2 mt-1">
+<span class="font-label-sm text-[10px] uppercase text-outline mr-1 tracking-wider">Sugestões:</span>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[11px] hover:bg-wine-soft-tint hover:text-primary transition-colors" onclick="addTagToNotes('Semana cansativa, foco em aconchego')" type="button">
+          ✨ Clima calmo &amp; descompressão
+        </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[11px] hover:bg-wine-soft-tint hover:text-primary transition-colors" onclick="addTagToNotes('Comemoração a dois')" type="button">
+          🥂 Celebração especial
+        </button>
+<button class="px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-[11px] hover:bg-wine-soft-tint hover:text-primary transition-colors" onclick="addTagToNotes('Mesa ao ar livre com vista')" type="button">
+          🌿 Vista para o Lago
+        </button>
+</div>
+</div>
+</section>
+<!-- 5. Barra Flutuante com Botão Principal -->
+<div class="fixed bottom-16 left-0 right-0 z-40 px-margin py-3 bg-surface/90 backdrop-blur-md">
+<div class="max-w-md mx-auto">
+<button class="w-full h-13 py-3.5 px-6 rounded-lg bg-primary-container hover:bg-primary active:scale-[0.98] transition-all text-on-primary shadow-lg flex items-center justify-between group" onclick="submitCuration()" type="button">
+<div class="flex flex-col text-left">
+<span class="font-label-lg text-label-lg tracking-normal font-semibold">Buscar Experiências Sob Medida</span>
+<span class="font-label-sm text-[11px] text-primary-fixed-dim" id="action-summary-text">Mariana • Dossiê Duplo</span>
+</div>
+<div class="w-8 h-8 rounded-full bg-on-primary/10 flex items-center justify-center group-hover:translate-x-1 transition-transform">
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Bottom Sheet / Modal: + Novo Acompanhante -->
+<div class="fixed inset-0 z-50 hidden bg-inverse-surface/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" id="companion-modal">
+<div class="w-full sm:max-w-lg bg-surface-card rounded-t-2xl sm:rounded-2xl p-6 shadow-2xl transition-transform max-h-[751px] overflow-y-auto">
+<div class="flex items-center justify-between pb-4">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-primary">Adicionar Acompanhante</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Sincronize o paladar do seu convidado em segundos.</p>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" onclick="closeNewCompanionModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-4 mt-2">
+<div>
+<label class="font-label-md text-label-md text-primary block mb-1">Nome Completo</label>
+<input class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-card focus:outline-none focus:ring-1 focus:ring-primary-container" id="new-comp-name" placeholder="Ex: Júlia Vasconcellos" type="text">
+</div>
+<div>
+<label class="font-label-md text-label-md text-primary block mb-1">Vínculo</label>
+<div class="grid grid-cols-3 gap-2">
+<button class="rel-btn py-2 rounded-lg bg-wine-soft-tint text-primary-container font-label-sm text-label-sm ring-1 ring-primary-container text-center" onclick="selectRelation(this)" type="button">Namorada(o)</button>
+<button class="rel-btn py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm text-center" onclick="selectRelation(this)" type="button">Esposa(o)</button>
+<button class="rel-btn py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm text-center" onclick="selectRelation(this)" type="button">Amigo(a)</button>
+</div>
+</div>
+<div>
+<label class="font-label-md text-label-md text-primary block mb-1">Preferências &amp; Restrições Rápidas</label>
+<div class="flex flex-wrap gap-2">
+<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm cursor-pointer hover:bg-wine-soft-tint">
+<input class="accent-primary-container rounded" type="checkbox"> Vegetariano
+            </label>
+<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm cursor-pointer hover:bg-wine-soft-tint">
+<input class="accent-primary-container rounded" type="checkbox"> Sem Frutos do Mar
+            </label>
+<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm cursor-pointer hover:bg-wine-soft-tint">
+<input class="accent-primary-container rounded" type="checkbox"> Prefere Vinho Tinto
+            </label>
+<label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-sm text-label-sm cursor-pointer hover:bg-wine-soft-tint">
+<input class="accent-primary-container rounded" type="checkbox"> Sem Álcool
+            </label>
+</div>
+</div>
+<div class="pt-3">
+<button class="w-full py-3.5 rounded-lg bg-primary-container text-on-primary font-label-lg text-label-lg active:scale-95 transition-transform shadow-md" onclick="saveNewCompanion()" type="button">
+            Salvar e Selecionar para Esta Noite
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let selectedFormatState = 'Sair de Casa (DF)';
+  let selectedCompanionState = 'Mariana';
+
+  function updateSummaryText() {
+    const summaryEl = document.getElementById('action-summary-text');
+    if (summaryEl) {
+      summaryEl.innerText = `${selectedCompanionState} • ${selectedFormatState}`;
+    }
+  }
+
+  function selectFormat(buttonEl, type) {
+    const cards = document.querySelectorAll('.format-card');
+    cards.forEach(card => {
+      card.classList.remove('ring-2', 'ring-primary-container', 'bg-wine-soft-tint');
+      card.classList.add('bg-surface-card');
+      const check = card.querySelector('.check-icon');
+      if (check) check.classList.add('hidden');
+    });
+
+    buttonEl.classList.remove('bg-surface-card');
+    buttonEl.classList.add('ring-2', 'ring-primary-container', 'bg-wine-soft-tint');
+    const activeCheck = buttonEl.querySelector('.check-icon');
+    if (activeCheck) activeCheck.classList.remove('hidden');
+
+    if (type === 'sair') selectedFormatState = 'Sair de Casa (DF)';
+    else if (type === 'casa') selectedFormatState = 'Modo Casa';
+    else selectedFormatState = 'Dossiê Duplo';
+
+    updateSummaryText();
+  }
+
+  function toggleCompanion(cardEl, name) {
+    const items = document.querySelectorAll('.companion-item');
+    items.forEach(item => {
+      item.classList.remove('ring-2', 'ring-primary-container', 'bg-wine-soft-tint');
+      item.classList.add('bg-surface-card');
+      const check = item.querySelector('.companion-check');
+      if (check) check.classList.add('hidden');
+    });
+
+    cardEl.classList.remove('bg-surface-card');
+    cardEl.classList.add('ring-2', 'ring-primary-container', 'bg-wine-soft-tint');
+    const currentCheck = cardEl.querySelector('.companion-check');
+    if (currentCheck) currentCheck.classList.remove('hidden');
+
+    selectedCompanionState = name;
+    updateSummaryText();
+  }
+
+  function addTagToNotes(text) {
+    const textarea = document.getElementById('night-notes');
+    if (textarea) {
+      if (textarea.value.trim().length > 0) {
+        textarea.value += ' • ' + text;
+      } else {
+        textarea.value = text;
+      }
+      textarea.focus();
+    }
+  }
+
+  function openNewCompanionModal() {
+    const modal = document.getElementById('companion-modal');
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  function closeNewCompanionModal() {
+    const modal = document.getElementById('companion-modal');
+    if (modal) modal.classList.add('hidden');
+  }
+
+  function selectRelation(btn) {
+    const btns = document.querySelectorAll('.rel-btn');
+    btns.forEach(b => {
+      b.className = 'rel-btn py-2 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm text-center';
+    });
+    btn.className = 'rel-btn py-2 rounded-lg bg-wine-soft-tint text-primary-container font-label-sm text-label-sm ring-1 ring-primary-container text-center';
+  }
+
+  function saveNewCompanion() {
+    const input = document.getElementById('new-comp-name');
+    const name = (input && input.value.trim()) ? input.value.trim() : 'Novo Convidado';
+    selectedCompanionState = name;
+    updateSummaryText();
+    closeNewCompanionModal();
+  }
+
+  function submitCuration() {
+    const btn = document.querySelector('button[onclick="submitCuration()"]');
+    if (btn) {
+      btn.classList.add('opacity-80', 'scale-[0.99]');
+      const titleSpan = btn.querySelector('.font-label-lg');
+      if (titleSpan) titleSpan.innerText = 'Preparando Dossiê Gastronômico...';
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_24px_rgba(42,0,6,0.05)]" data-active-classes="text-primary-container font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="descobrir-curador" href="#"><span class="material-symbols-outlined text-[22px]">wine_bar</span><span class="font-label-sm text-label-sm tracking-normal">Curador</span></a><a class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="modo-sair" href="#"><span class="material-symbols-outlined text-[22px]">restaurant</span><span class="font-label-sm text-label-sm tracking-normal">Modo Sair</span></a><a class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="modo-casa" href="#"><span class="material-symbols-outlined text-[22px]">skillet</span><span class="font-label-sm text-label-sm tracking-normal">Modo Casa</span></a><a class="relative flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="vouchers-e-salvos" href="#"><div class="relative inline-flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">confirmation_number</span><span class="absolute -top-1 -right-2 px-1 min-w-[14px] h-3.5 flex items-center justify-center rounded-full bg-secondary text-on-secondary font-label-sm text-[9px] leading-none">3</span></div><span class="font-label-sm text-label-sm tracking-normal">Vouchers</span></a></div></nav>
+
+
+</body></html>

@@ -1,0 +1,7 @@
+# Especificação de Produto & Arquitetura: Plataforma de Experiências Gastronômicas
+* **Propósito:** Concierge/curador digital para momentos especiais de casais no DF (Asa Sul, Asa Norte, Lago Sul, etc.)
+* **Wizard 4 Etapas:** Ocasião e Formato (Modo Casa vs Modo Sair), Paladar e Restrições, Estilo de Bebida & Atmosfera, Localização & Faixa de Preço.
+* **Resultados (Dossiê da Noite):**
+  - Modo Casa: Menu 3 passos com tempo de preparo, harmonização com notas de prova e adegas do DF, playlist Spotify/Apple Music, checklist de compras por gôndola.
+  - Modo Sair: Top 3 estabelecimentos curados no DF, recomendação de pedidos da casa, voucher/cortesia interativa com QR Code.
+* **Recursos adicionais:** Curadoria de criadores/sommeliers locais, carteira de vouchers offline.

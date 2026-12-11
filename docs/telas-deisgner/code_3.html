@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface": "#fbf8ff", "outline-variant": "#d9c1c1", "secondary-container": "#fe9572", "gold-light-tint": "#FDF6EA", "surface-container-high": "#eae7ef", "on-primary-fixed-variant": "#763037", "inverse-primary": "#ffb3b6", "on-secondary-fixed-variant": "#7a2f15", "error-container": "#ffdad6", "surface-dim": "#dbd9e1", "on-surface": "#1b1b21", "tertiary": "#180e00", "on-primary-container": "#ca7379", "on-tertiary-fixed": "#281900", "outline": "#867273", "surface-container-low": "#f5f2fb", "tertiary-container": "#342100", "error": "#ba1a1a", "on-secondary-container": "#762c12", "primary": "#2a0006", "surface-cream-hover": "#F4EFE6", "surface-tint": "#93474d", "inverse-surface": "#303036", "tertiary-fixed": "#ffdead", "primary-container": "#4a0e17", "tertiary-fixed-dim": "#fabc4d", "on-background": "#1b1b21", "wine-soft-tint": "#FAF0F1", "secondary-fixed-dim": "#ffb59e", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "inverse-on-surface": "#f2eff8", "secondary": "#99462a", "on-tertiary-fixed-variant": "#604100", "primary-fixed": "#ffdada", "surface-container": "#efecf5", "primary-fixed-dim": "#ffb3b6", "surface-container-highest": "#e4e1ea", "surface-card": "#FFFFFF", "canvas-cream": "#FDFBF7", "on-error": "#ffffff", "on-secondary": "#ffffff", "on-secondary-fixed": "#390b00", "on-tertiary-container": "#b88212", "on-surface-variant": "#544343", "border-delicate": "#EDE4DA", "on-error-container": "#93000a", "on-primary-fixed": "#3d040e", "surface-bright": "#fbf8ff", "secondary-fixed": "#ffdbd0", "on-tertiary": "#ffffff", "background": "#fbf8ff", "surface-variant": "#e4e1ea" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-desktop": "2rem", "margin": "1.25rem", "margin-desktop": "3rem", "space-md": "1rem", "space-xl": "2.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "space-sm": "0.5rem", "gutter": "1.25rem" }, fontFamily: { "label-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "display-hero-mobile": ["Playfair Display"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "body-sm": ["Plus Jakarta Sans"], "display-hero": ["Playfair Display"], "body-lg": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"], "label-md": ["Plus Jakarta Sans"] }, fontSize: { "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }], "display-hero-mobile": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }], "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }], "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-md": ["26px", { "lineHeight": "34px", "fontWeight": "500" }], "label-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_12px_rgba(42,0,6,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Gustus Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1Xdahi4NssHy_Jkom70MtnYKY4p78-K4Rl30TFDk_a8PsX5G6VLr0R6CxRgY-YbhwTL4DWEO65saAB1bliaEuXL_cs83HyDGsBlWm0FFSUPmZNESIBwEexoY3SGti-MhKHjdhCAT0qDtAUy0iESZ0Y_JeFnA-yG8oRJG84SSO9p7kabCMgDUKeVBc5K1PdRrA_J2oWr-28ZZW3CkNKgnokw9Ihq15aLV1toq8BNDt_38f0NUND5g9ghOQ"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-primary-container leading-none tracking-tight">Gustus</span><span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest mt-0.5">Alta Gastronomia a Dois</span></div></div><div class="flex items-center gap-space-sm"><div class="hidden sm:flex flex-col items-end"><span class="font-label-sm text-label-sm text-on-surface font-semibold">Casal Membro</span><span class="font-label-sm text-label-sm text-secondary">Distrito Federal</span></div><div class="relative flex items-center justify-center p-0.5 rounded-full bg-gold-light-tint"><img alt="Gustus Logo" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSZZ9cOM22GpZei-RO6urM5SQ-SrSpcWXA9xfSZMWqjATW3yFB_YteNG6tMHuleGU-UQ8SgW03THI_3A-OmZmAtn3FofFfX9bAsV7QR8hpO6ZGwpy1scJPG39CGz9eHpStcbG6dM3MHCOFrFsBEI_R_Czn533ZtCo2hlneRYlTgCbCk8F9KKM_DoVV2loPQ1nJfg8ZT5ZGThSMpsiR_YabKQsjlepSUQP7lTICZ5uMUtGMN8LLNefl"><span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-secondary ring-2 ring-surface"></span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface"><div class="flex flex-col w-full pb-10 space-y-space-lg">
+<!-- Immersive Sub-Header / Moment Briefing -->
+<section class="px-margin flex flex-col space-y-space-sm pt-2">
+<div class="flex items-center gap-space-xs flex-wrap">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-light-tint text-on-tertiary-container shadow-sm">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Dossiê da Noite • Modo Sair</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-surface-container px-2.5 py-1 rounded-full">
+        Lago Sul &amp; Asa Sul
+      </span>
+</div>
+<div class="flex flex-col">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-normal tracking-tight">
+        Celebração a Dois
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">favorite</span>
+        Aniversário de Casamento • Vinho Tinto • Luz de Velas
+      </p>
+</div>
+<!-- Micro Occasion Card Pill -->
+<div class="bg-wine-soft-tint p-3 rounded-xl flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">wine_bar</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-primary font-bold">Atmosfera Afetiva</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px] leading-tight">Tempo estimado: 3h30 de experiência serena</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold bg-surface-container-lowest px-2 py-0.5 rounded-md shadow-xs">Hoje à noite</span>
+</div>
+</section>
+<!-- Curated Pick #1: Highlighted Main Card -->
+<section class="px-margin flex flex-col">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-secondary inline-block"></span>
+        Seleção Exclusiva DF #1
+      </span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">
+        Parceiro Oficial
+      </span>
+</div>
+<div class="bg-surface-card rounded-2xl shadow-xl overflow-hidden flex flex-col">
+<!-- Media Header with Vignette -->
+<div class="relative h-60 w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Intimate candlelit dining table at Villa Tevere in Asa Sul Brasília, soft ambient golden lighting, stone cellar walls, lush indoor foliage, wine glasses, luxurious warm romantic atmosphere, modern editorial food photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7uxjx5gJqcFodQ9LFDvjgZo5v_3Cv47iaKoZ7LNVM_AN_ti8W0wFR1E3iBNz7dz77K-oCfn1h8x42niCt8c9e6orYsI1_1zVLyNiPsQ4uQgSBTFrdaW4FjWW6YbCKf9KpExQI_svvNNWHWaHgf1Ko3JetkPYLC9kLI0tXQ7s2tb4Dzi39-Rgn9meL9DH48SZDyD-sy3ceE2LQRqni2VmrouWeFI7Hb-BH-jdxfiAX97NmwxfLfN_l">
+<div class="absolute inset-0 bg-gradient-to-t from-primary via-primary/30 to-transparent"></div>
+<div class="absolute top-3 left-3 bg-primary/80 backdrop-blur-md px-3 py-1 rounded-full text-on-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-tertiary-fixed-dim" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm font-semibold">4.9</span>
+<span class="font-body-sm text-body-sm text-on-primary/80 text-[11px]">(420 casais)</span>
+</div>
+<div class="absolute top-3 right-3 bg-surface-card/90 backdrop-blur-md px-2.5 py-1 rounded-full text-on-surface font-label-sm text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary">near_me</span>
+          3.2 km • 8 min
+        </div>
+<div class="absolute bottom-3 left-4 right-4 flex flex-col text-on-primary">
+<span class="font-label-sm text-label-sm text-tertiary-fixed-dim uppercase tracking-wider font-semibold">Cozinha Ítalo-Romântica</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary font-medium">Villa Tevere</h3>
+<p class="font-body-sm text-body-sm text-on-primary/90 text-[13px] flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px]">nature_people</span>
+            Jardim Secreto &amp; Meia-luz • Asa Sul (CLS 115 Sul)
+          </p>
+</div>
+</div>
+<!-- Card Core Body -->
+<div class="p-4 flex flex-col space-y-4">
+<!-- Editorial "Por que ir nesta ocasião" Box -->
+<div class="bg-wine-soft-tint p-3.5 rounded-xl flex flex-col space-y-1.5">
+<div class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+<span class="font-label-md text-label-md font-bold">Por que ir aqui nesta ocasião</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+            Mesas reservadas com velas aromáticas sob o pergolado de heras, seleção delicada de jazz e bossa nova em volume de sussurro, e um serviço discreto que preserva cada olhar a dois sem interrupções indesejadas.
+          </p>
+</div>
+<!-- Sommelier / Chef Recommendation -->
+<div class="flex flex-col space-y-2.5">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-bold flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">restaurant_menu</span>
+              Sugestão</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Menu Degustação</span>
+</div>
+<div class="grid grid-cols-1 gap-2">
+<div class="bg-surface-container-low p-2.5 rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-cream-hover flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">tapas</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-semibold truncate">Entrada: Burrata ao Pesto de Pistache</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Compartilhar</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px] truncate">Tomatinhos confitados na brasa e focaccia artesanal quente</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-cream-hover flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">dinner_dining</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-semibold truncate">Principal: Tagliolini Tartufato</span>
+<span class="font-label-sm text-label-sm text-primary font-bold">2 Pratos</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px] truncate">Massa fresca, trufa negra fresca e medalhão de filé mignon</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-2.5 rounded-xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-cream-hover flex items-center justify-center flex-shrink-0 text-secondary">
+<span class="material-symbols-outlined text-[20px]">local_bar</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-primary font-semibold truncate">Harmonização: Negroni Clássico</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Ou Tinto Barbera</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px] truncate">Envelhecido em barrica de carvalho com casca de laranja bahia</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Deckle-edge Perforated Exclusive Benefit Voucher Card -->
+<div class="relative bg-gradient-to-r from-primary via-primary-container to-primary text-on-primary rounded-xl overflow-hidden p-3.5 shadow-md">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-tertiary-fixed font-bold tracking-wider uppercase flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">celebration</span> Cortesia Exclusiva Gustus</span>
+<h4 class="font-headline-sm text-headline-sm text-on-primary text-[17px] mt-0.5 leading-snug">
+                2 Taças de Espumante Brut
+              </h4>
+<p class="font-body-sm text-body-sm text-tertiary-fixed-dim text-[12px]">
+                Serra Gaúcha D.O. servidas no brinde de abertura à mesa
+              </p>
+</div>
+<div class="w-11 h-11 rounded-full bg-gold-light-tint/10 flex items-center justify-center text-tertiary-fixed flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">confirmation_number</span>
+</div>
+</div>
+<!-- Perforated Cut line simulation -->
+<div class="relative my-3 flex items-center">
+<div class="absolute -left-5 w-4 h-4 rounded-full bg-surface-card"></div>
+<div class="w-full flex justify-between items-center px-1 overflow-hidden">
+<span class="w-full h-px bg-on-primary/20"></span>
+</div>
+<div class="absolute -right-5 w-4 h-4 rounded-full bg-surface-card"></div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5 text-tertiary-fixed">
+<span class="material-symbols-outlined text-[15px]">schedule</span>
+<span class="font-label-sm text-label-sm">Válido até 23:59 de hoje</span>
+</div>
+<button class="bg-tertiary-fixed text-primary px-3 py-1.5 rounded-lg font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm active:scale-95 transition-transform" id="openVoucherModalBtn">
+<span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+              Ver Voucher &amp; QR
+            </button>
+</div>
+</div>
+<!-- Quick Primary Action Buttons for Venue #1 -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<a class="flex items-center justify-center gap-1.5 bg-primary text-on-primary py-3 px-3 rounded-lg font-label-md text-label-md font-bold shadow-md active:scale-98 transition-all" href="https://wa.me/5561999999999?text=Ol%C3%A1%2C%20gostaria%20de%20confirmar%20a%20mesa%20rom%C3%A2ntica%20reservada%20pelo%20Gustus" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>Reservar Mesa</span>
+</a>
+<button class="flex items-center justify-center gap-1.5 bg-surface-container-high text-on-surface py-3 px-3 rounded-lg font-label-md text-label-md font-semibold hover:bg-surface-cream-hover active:scale-98 transition-all" id="openRoutesBtn">
+<span class="material-symbols-outlined text-[18px] text-secondary">directions_car</span>
+<span>Waze / Maps</span>
+</button>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 text-secondary font-label-sm text-label-sm hover:underline" id="bookmarkMainBtn">
+<span class="material-symbols-outlined text-[16px]" id="bookmarkIcon">bookmark_border</span>
+<span id="bookmarkText">Salvar recomendação no Meu Dossiê Gustus</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Curated Alternatives List in DF -->
+<section class="px-margin flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary">Outras Opções Curadas</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Para diversificar o roteiro gastronômico no DF</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">2 opções</span>
+</div>
+<!-- Alternative #2: Taypá -->
+<div class="bg-surface-card rounded-xl p-3.5 shadow-md flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Exquisite Peruvian ceviche with purple corn, passionfruit reduction and microgreens at Taypá Lago Sul Brasília, modern mood lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBvfn_3zI5V5Pnqf51bcWSLWdOy_18dER425zcBSLRf2swSAJ1BFZCjZny3miP6sIl1axq7ZHVHB6fZt19vc-CJobh0749CQxsxDRM2Z4R7E3pQ_mzUxEzxBKyyOCJwCfRRBYuHE6koau3gwqe-oKpZjW7J5CcHeZfKnClKocXDwtZEj4K7co4P9pnKQlY3i3ENuaWo_E-rawsQijpswhS7KL7fbcbZa4_PpIbycsdgIHp9JmF0eCw">
+<div class="absolute top-0.5 left-0.5 bg-primary/90 text-on-primary text-[10px] font-bold px-1 rounded">#2</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Taypá Sabores Del Perú</h4>
+<span class="text-tertiary-fixed-dim text-xs">★ 4.8</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary text-[12px] font-medium">Lago Sul • QI 17 Fashion Park</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] truncate">Peruano Contemporâneo &amp; Pisco Bar intimista</span>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0 hover:bg-wine-soft-tint">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+<!-- Alternative #3: Bloco C -->
+<div class="bg-surface-card rounded-xl p-3.5 shadow-md flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="relative w-16 h-16 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Gourmet dish by Chef Marcelo Petrarca at Bloco C restaurant in Asa Sul Brasília, minimalist aesthetic table, architectural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTOV6HlCsVhZVMZD8HiG1I3iSG7t1PpPfsTvGcgswGicAzEK55rI1loKaANtnmhm4ekOViuSZM2AuenzO2mLmZbUfK2-jI00st4maivLEwhoE_L_3titheZ4ojZXKmC6i3AHOdI8MSojnUXjSYvbX7RSYIj8iYr3idHTCIxkQuPzAujzZ_S1bdogCTwQ7dqNd457f9Fpm0sq2lazbYLnmJIrz4ox6HuSHpsd9DUon1xaZ__LqO68OW">
+<div class="absolute top-0.5 left-0.5 bg-primary/90 text-on-primary text-[10px] font-bold px-1 rounded">#3</div>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1">
+<h4 class="font-label-md text-label-md font-bold text-on-surface truncate">Bloco C (Marcelo Petrarca)</h4>
+<span class="text-tertiary-fixed-dim text-xs">★ 4.8</span>
+</div>
+<span class="font-body-sm text-body-sm text-secondary text-[12px] font-medium">Asa Sul • CLS 211 Sul</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] truncate">Alta gastronomia autoral &amp; carta de vinhos nobre</span>
+</div>
+</div>
+<button class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center text-primary flex-shrink-0 hover:bg-wine-soft-tint">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Interactive Modal / Overlay for Voucher & QR Code -->
+<div class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-primary/70 backdrop-blur-md" id="voucherModal">
+<div class="bg-surface-card w-full max-w-sm rounded-2xl p-5 shadow-2xl flex flex-col items-center text-center relative animate-fade-in">
+<button class="absolute top-3 right-3 w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeVoucherModalBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+<div class="w-12 h-12 rounded-full bg-wine-soft-tint flex items-center justify-center text-primary mb-2 mt-1">
+<span class="material-symbols-outlined text-[28px]">wine_bar</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Voucher Exclusivo de Boas-Vindas</span>
+<h3 class="font-headline-sm text-headline-sm text-primary mt-1">Villa Tevere</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[13px] px-2 mt-1">
+        Apresente este código ao Maitre ao se acomodar para liberação imediata das 2 Taças de Espumante Brut da Serra Gaúcha.
+      </p>
+<!-- Simulated Scannable QR -->
+<div class="my-4 p-3 bg-surface-container-lowest rounded-xl shadow-inner flex flex-col items-center">
+<svg class="w-40 h-40 text-primary" fill="currentColor" viewBox="0 0 100 100">
+<!-- QR Code Motif Pattern -->
+<rect fill="currentColor" height="24" rx="2" width="24" x="10" y="10"></rect>
+<rect fill="#FFFFFF" height="16" rx="1" width="16" x="14" y="14"></rect>
+<rect fill="currentColor" height="8" width="8" x="18" y="18"></rect>
+<rect fill="currentColor" height="24" rx="2" width="24" x="66" y="10"></rect>
+<rect fill="#FFFFFF" height="16" rx="1" width="16" x="70" y="14"></rect>
+<rect fill="currentColor" height="8" width="8" x="74" y="18"></rect>
+<rect fill="currentColor" height="24" rx="2" width="24" x="10" y="66"></rect>
+<rect fill="#FFFFFF" height="16" rx="1" width="16" x="14" y="70"></rect>
+<rect fill="currentColor" height="8" width="8" x="18" y="74"></rect>
+<rect fill="currentColor" height="14" width="8" x="42" y="10"></rect>
+<rect fill="currentColor" height="16" width="6" x="54" y="18"></rect>
+<rect fill="currentColor" height="8" width="16" x="42" y="32"></rect>
+<rect fill="currentColor" height="6" width="12" x="10" y="42"></rect>
+<rect fill="currentColor" height="14" width="6" x="28" y="44"></rect>
+<rect fill="currentColor" height="14" rx="1" width="14" x="42" y="48"></rect>
+<rect fill="currentColor" height="10" width="10" x="62" y="42"></rect>
+<rect fill="currentColor" height="6" width="12" x="78" y="42"></rect>
+<rect fill="currentColor" height="8" width="16" x="70" y="56"></rect>
+<rect fill="currentColor" height="18" width="8" x="42" y="70"></rect>
+<rect fill="currentColor" height="12" width="14" x="56" y="76"></rect>
+<rect fill="currentColor" height="16" width="14" x="76" y="72"></rect>
+</svg>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-mono mt-2 tracking-widest text-[12px]">BSB-NOITE-9842</span>
+</div>
+<div class="bg-gold-light-tint p-2.5 rounded-lg w-full flex items-center justify-between text-left">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">verified</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-tertiary-container font-bold">Membro Ativo Gustus</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-container text-[11px]">Válido apenas para consumo no salão</span>
+</div>
+</div>
+<span class="font-label-sm text-label-sm font-bold text-primary">Membro Ativo Gustus</span>
+</div>
+</div>
+</div>
+<!-- Interactive Routes Selector Bottom Sheet -->
+<div class="hidden fixed inset-0 z-50 flex flex-col justify-end bg-primary/60 backdrop-blur-sm" id="routesDrawer">
+<div class="bg-surface-card rounded-t-2xl p-5 shadow-2xl flex flex-col space-y-4">
+<div class="w-10 h-1 bg-surface-container-highest rounded-full mx-auto"></div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h4 class="font-headline-sm text-headline-sm text-primary">Navegar até Villa Tevere</h4>
+<span class="font-body-sm text-body-sm text-on-surface-variant">CLS 115 Sul Bloco A • Asa Sul, Brasília</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant" id="closeRoutesDrawerBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<a class="flex flex-col items-center justify-center p-3.5 bg-surface-container-low rounded-xl text-on-surface hover:bg-wine-soft-tint active:scale-95 transition-all" href="https://waze.com/ul?q=Villa+Tevere+Brasilia" target="_blank">
+<span class="material-symbols-outlined text-[28px] text-secondary mb-1">explore</span>
+<span class="font-label-md text-label-md font-bold">Abrir no Waze</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Rota com trânsito ao vivo</span>
+</a>
+<a class="flex flex-col items-center justify-center p-3.5 bg-surface-container-low rounded-xl text-on-surface hover:bg-wine-soft-tint active:scale-95 transition-all" href="https://maps.google.com/?q=Villa+Tevere+Brasilia+115+Sul" target="_blank">
+<span class="material-symbols-outlined text-[28px] text-primary mb-1">map</span>
+<span class="font-label-md text-label-md font-bold">Google Maps</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">8 min da Ponte JK</span>
+</a>
+</div>
+<div class="bg-surface-cream-hover p-2.5 rounded-lg flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_parking</span>
+<span class="font-body-sm text-body-sm text-[12px]">Estacionamento amplo e com manobrista gratuito para casais do clube.</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Voucher Modal Interactions
+  const voucherModal = document.getElementById('voucherModal');
+  const openVoucherBtn = document.getElementById('openVoucherModalBtn');
+  const closeVoucherBtn = document.getElementById('closeVoucherModalBtn');
+
+  if (openVoucherBtn && voucherModal && closeVoucherBtn) {
+    openVoucherBtn.addEventListener('click', () => {
+      voucherModal.classList.remove('hidden');
+    });
+    closeVoucherBtn.addEventListener('click', () => {
+      voucherModal.classList.add('hidden');
+    });
+    voucherModal.addEventListener('click', (e) => {
+      if (e.target === voucherModal) {
+        voucherModal.classList.add('hidden');
+      }
+    });
+  }
+
+  // Routes Drawer Interactions
+  const routesDrawer = document.getElementById('routesDrawer');
+  const openRoutesBtn = document.getElementById('openRoutesBtn');
+  const closeRoutesDrawerBtn = document.getElementById('closeRoutesDrawerBtn');
+
+  if (openRoutesBtn && routesDrawer && closeRoutesDrawerBtn) {
+    openRoutesBtn.addEventListener('click', () => {
+      routesDrawer.classList.remove('hidden');
+    });
+    closeRoutesDrawerBtn.addEventListener('click', () => {
+      routesDrawer.classList.add('hidden');
+    });
+    routesDrawer.addEventListener('click', (e) => {
+      if (e.target === routesDrawer) {
+        routesDrawer.classList.add('hidden');
+      }
+    });
+  }
+
+  // Bookmark Toast Toggle
+  const bookmarkBtn = document.getElementById('bookmarkMainBtn');
+  const bookmarkIcon = document.getElementById('bookmarkIcon');
+  const bookmarkText = document.getElementById('bookmarkText');
+  let isSaved = false;
+
+  if (bookmarkBtn && bookmarkIcon && bookmarkText) {
+    bookmarkBtn.addEventListener('click', () => {
+      isSaved = !isSaved;
+      if (isSaved) {
+        bookmarkIcon.textContent = 'bookmark';
+        bookmarkIcon.style.fontVariationSettings = "'FILL' 1";
+        bookmarkText.textContent = 'Salvo no seu Dossiê Privado!';
+        bookmarkBtn.classList.add('text-primary');
+        bookmarkBtn.classList.remove('text-secondary');
+      } else {
+        bookmarkIcon.textContent = 'bookmark_border';
+        bookmarkIcon.style.fontVariationSettings = "'FILL' 0";
+        bookmarkText.textContent = 'Salvar recomendação no Meu Dossiê';
+        bookmarkBtn.classList.add('text-secondary');
+        bookmarkBtn.classList.remove('text-primary');
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_24px_rgba(42,0,6,0.05)]" data-active-classes="text-primary-container font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="descobrir-curador" href="#"><span class="material-symbols-outlined text-[22px]">wine_bar</span><span class="font-label-sm text-label-sm tracking-normal">Curador</span></a><a aria-current="page" class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 transition-colors text-primary-container font-semibold" data-path="modo-sair" href="#"><span class="material-symbols-outlined text-[22px]">restaurant</span><span class="font-label-sm text-label-sm tracking-normal">Modo Sair</span></a><a class="flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="modo-casa" href="#"><span class="material-symbols-outlined text-[22px]">skillet</span><span class="font-label-sm text-label-sm tracking-normal">Modo Casa</span></a><a class="relative flex flex-col items-center justify-center flex-1 min-h-[44px] py-1 gap-0.5 text-on-surface-variant transition-colors hover:text-on-surface" data-path="vouchers-e-salvos" href="#"><div class="relative inline-flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">confirmation_number</span><span class="absolute -top-1 -right-2 px-1 min-w-[14px] h-3.5 flex items-center justify-center rounded-full bg-secondary text-on-secondary font-label-sm text-[9px] leading-none">3</span></div><span class="font-label-sm text-label-sm tracking-normal">Vouchers</span></a></div></nav>
+
+
+
+</body></html>
